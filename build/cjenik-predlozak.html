@@ -92,6 +92,12 @@
     td.num::before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:#8fa3bf;font-weight:700}
   }
   @media print{ header,.call,.fab,footer{display:none} body{background:#fff;color:#000} .tbl{background:#fff;border-color:#ccc} th,td{border-color:#ccc;color:#000} td.base{color:#444} }
+  .arhiva{list-style:none;display:grid;gap:8px;margin:0 0 18px;color:#a9b6c8}
+  .arhiva li::before{content:"📄 "}
+  .arhiva a{color:var(--yellow);text-decoration:underline}
+  .btn-zip{display:inline-block;background:var(--blue);color:#fff;padding:10px 20px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+  .btn-zip:hover{background:#fff;color:var(--black)}
+  @media print{ .arhiva,.btn-zip{display:none} }
   .adm{opacity:.45;font-size:.85em;white-space:nowrap}
   .adm:hover{opacity:1}
   @media(max-width:1400px){ footer .wrap{padding-right:76px} }
@@ -119,6 +125,7 @@
     <p>Cjenik je dostupan i kao datoteka: <a href="/cjenik_usluga_web.csv" download>preuzmi cjenik (CSV)</a>.</p>
     <p>Zadnja izmjena: {{DATUM}}</p>
   </div>
+{{ARHIVA}}
 </main>
 
 <div class="hazard" style="margin-top:80px"></div>

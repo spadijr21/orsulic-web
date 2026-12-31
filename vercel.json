@@ -10,6 +10,13 @@
       ]
     },
     {
+      "source": "/cjenik-arhiva/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
       "source": "/build/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }

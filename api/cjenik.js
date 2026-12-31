@@ -10,6 +10,28 @@ const BRANCH = 'main';
 const CSV_PATH = 'cjenik_usluga_web.csv';
 const CFG_PATH = 'cjenik-postavke.json';
 const HEADER = 'naziv_usluge;maloprodajna_cijena;poseban_oblik_prodaje;bazna_cijena';
+const ARHIVA_DIR = 'cjenik-arhiva';
+const ARHIVA_BROJ = 3; // koliko zadnjih cjenika se čuva
+
+// Ime arhivske datoteke prema trenutnom vremenu u Hrvatskoj, npr. cjenik_2026-12-31_14-05.csv
+function arhivaIme(d = new Date()) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Zagreb', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(d).map((x) => [x.type, x.value])
+  );
+  return `cjenik_${p.year}-${p.month}-${p.day}_${p.hour}-${p.minute}-${p.second}.csv`;
+}
+
+async function listArhiva() {
+  try {
+    const j = await gh(`/repos/${OWNER}/${REPO}/contents/${ARHIVA_DIR}?ref=${BRANCH}`);
+    return j.filter((f) => f.type === 'file' && /^cjenik_.*\.csv$/.test(f.name)).map((f) => f.name).sort();
+  } catch (e) {
+    if (String(e.message).startsWith('GitHub 404')) return [];
+    throw e;
+  }
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -96,7 +118,11 @@ async function commitFiles(files, message) {
     method: 'POST',
     body: JSON.stringify({
       base_tree: parent.tree.sha,
-      tree: files.map((f) => ({ path: f.path, mode: '100644', type: 'blob', content: f.content })),
+      tree: files.map((f) =>
+        f.delete
+          ? { path: f.path, mode: '100644', type: 'blob', sha: null }
+          : { path: f.path, mode: '100644', type: 'blob', content: f.content }
+      ),
     }),
   });
   const commit = await gh(`${base}/git/commits`, {
@@ -128,10 +154,16 @@ export default async function handler(req, res) {
     if (body.action === 'save') {
       const v = validate(body);
       if (v.errors.length) return res.status(400).json({ error: v.errors.join('\n') });
+      const csvNovi = toCsv(v.rows);
+      const novoIme = arhivaIme();
+      const postojece = (await listArhiva()).filter((n) => n !== novoIme);
+      const zaBrisanje = postojece.slice(0, Math.max(0, postojece.length - (ARHIVA_BROJ - 1)));
       const sha = await commitFiles(
         [
-          { path: CSV_PATH, content: toCsv(v.rows) },
+          { path: CSV_PATH, content: csvNovi },
           { path: CFG_PATH, content: JSON.stringify({ sidreni_datum: v.datum }, null, 2) + '\n' },
+          { path: `${ARHIVA_DIR}/${novoIme}`, content: csvNovi },
+          ...zaBrisanje.map((n) => ({ path: `${ARHIVA_DIR}/${n}`, delete: true })),
         ],
         `Cjenik izmijenjen preko admina (${v.rows.length} stavki, sidrena cijena ${v.datum})`
       );
