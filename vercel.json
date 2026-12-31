@@ -1,0 +1,16 @@
+{
+  "buildCommand": "npm run build",
+  "headers": [
+    {
+      "source": "/cjenik-uredi(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/build/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ]
+}

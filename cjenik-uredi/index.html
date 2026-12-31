@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Uređivanje cjenika</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--black:#0a0a0a;--yellow:#ffd200;--white:#f5f5f5;--navy:#0e1b2e;--line:#22344f;--muted:#8fa3bf;--red:#ff5d5d;--green:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Roboto Condensed",Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.5;min-height:100vh}
+  .wrap{width:min(1100px,100% - 32px);margin-inline:auto;padding:40px 0 120px}
+  h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2rem,6vw,3.2rem);line-height:1}
+  h1 em{font-style:normal;color:var(--yellow)}
+  .sub{color:var(--muted);margin:8px 0 28px}
+  .box{background:var(--navy);border:1px solid var(--line);padding:24px}
+  label{display:block;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+  input,select{font:inherit;font-size:1rem;background:#0a1322;color:var(--white);border:1px solid var(--line);padding:10px 12px;width:100%}
+  input:focus,select:focus{outline:2px solid var(--yellow);border-color:transparent}
+  button{font:700 1rem "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;border:0;cursor:pointer;padding:12px 22px;background:var(--yellow);color:var(--black)}
+  button:disabled{opacity:.5;cursor:wait}
+  button.ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
+  button.del{background:transparent;color:var(--red);border:1px solid var(--line);padding:8px 10px}
+  button.mv{background:transparent;color:var(--muted);border:1px solid var(--line);padding:8px 10px}
+  #login{max-width:420px}
+  #login form{display:grid;gap:14px}
+  .msg{margin-top:14px;white-space:pre-line;font-weight:700}
+  .msg.err{color:var(--red)} .msg.ok{color:var(--green)}
+  .top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:20px}
+  .top .f{width:220px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td.p{width:130px} td.s{width:110px} td.a{width:130px;white-space:nowrap}
+  td.a button{margin-left:4px}
+  tr.changed td{background:rgba(255,210,0,.06)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#0a0a0a;border-top:2px solid var(--yellow);padding:14px 0;z-index:5}
+  .bar .wrap{padding:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .bar .msg{margin:0}
+  .hint{color:var(--muted);font-size:.9rem;margin-top:14px}
+  @media(max-width:760px){
+    thead{display:none}
+    tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+    td{border:0;padding:0;width:auto!important}
+    td.n{grid-column:1/-1} td.a{grid-column:1/-1}
+    td[data-l]::before{content:attr(data-l);display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Uređivanje <em>cjenika</em></h1>
+  <p class="sub">Auto servis Oršulić · promjene se nakon spremanja pojave na stranici za oko minutu.</p>
+
+  <div id="login" class="box">
+    <form id="loginForm">
+      <div><label for="pw">Lozinka</label><input id="pw" type="password" autocomplete="current-password" required autofocus></div>
+      <button type="submit" id="loginBtn">Prijava</button>
+    </form>
+    <div id="loginMsg" class="msg err"></div>
+  </div>
+
+  <div id="editor" hidden>
+    <div class="top">
+      <div class="f"><label for="datum">Datum sidrene cijene</label><input id="datum" placeholder="10.09.2026."></div>
+      <button type="button" class="ghost" id="copyBtn" title="Sve sidrene cijene postavi na trenutne nove cijene">Sidrene = nove cijene</button>
+    </div>
+    <div class="box" style="padding:12px 16px">
+      <table>
+        <thead><tr><th>Usluga</th><th>Nova cijena (€)</th><th>Sidrena cijena (€)</th><th>Poseban oblik prodaje</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p style="margin-top:14px"><button type="button" class="ghost" id="addBtn">+ Dodaj uslugu</button></p>
+    </div>
+    <p class="hint">Cijene upišite s PDV-om, npr. <b>62,50</b>. Usluge koje počinju s „Radni sat“ prikazuju se pod <i>Radni sati</i>, one s riječima guma/felga/balansiranje pod <i>Gume i felge</i>, a ostale pod <i>Ostali radovi</i>. Redoslijed ovdje je redoslijed na stranici.</p>
+  </div>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <button type="button" id="saveBtn">Spremi promjene</button>
+    <button type="button" class="ghost" id="reloadBtn">Poništi promjene</button>
+    <a href="/cjenik/" target="_blank" rel="noopener" style="color:var(--yellow);text-decoration:underline">Otvori cjenik</a>
+    <span id="saveMsg" class="msg"></span>
+  </div>
+</div>
+
+<script>
+(function () {
+  var password = '';
+  var original = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var tbody = $('rows');
+
+  function api(payload) {
+    payload.password = password;
+    return fetch('/api/cjenik', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json().catch(function () { return { error: 'Neočekivan odgovor servera (' + r.status + ').' }; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  function fmt(v) { var n = Number(String(v).replace(',', '.')); return isFinite(n) && String(v).trim() !== '' ? n.toFixed(2).replace('.', ',') : String(v); }
+  function el(tag, attrs, kids) { var e = document.createElement(tag); for (var k in attrs || {}) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { e.appendChild(c); }); return e; }
+
+  function addRow(r) {
+    r = r || { naziv: '', nova: '', sidrena: '', poseban: 'NE' };
+    var sel = el('select', { 'class': 'poseban' }, [el('option', { value: 'NE', text: 'NE' }), el('option', { value: 'DA', text: 'DA' })]);
+    sel.value = r.poseban === 'DA' ? 'DA' : 'NE';
+    var up = el('button', { type: 'button', 'class': 'mv', title: 'Gore', text: '↑' });
+    var down = el('button', { type: 'button', 'class': 'mv', title: 'Dolje', text: '↓' });
+    var del = el('button', { type: 'button', 'class': 'del', title: 'Obriši', text: '✕' });
+    var tr = el('tr', {}, [
+      el('td', { 'class': 'n', 'data-l': 'Usluga' }, [el('input', { 'class': 'naziv', value: r.naziv, placeholder: 'Naziv usluge' })]),
+      el('td', { 'class': 'p', 'data-l': 'Nova cijena (€)' }, [el('input', { 'class': 'nova', value: fmt(r.nova), inputmode: 'decimal' })]),
+      el('td', { 'class': 'p', 'data-l': 'Sidrena cijena (€)' }, [el('input', { 'class': 'sidrena', value: fmt(r.sidrena), inputmode: 'decimal' })]),
+      el('td', { 'class': 's', 'data-l': 'Poseban oblik prodaje' }, [sel]),
+      el('td', { 'class': 'a' }, [up, down, del])
+    ]);
+    up.onclick = function () { if (tr.previousElementSibling) tbody.insertBefore(tr, tr.previousElementSibling); mark(); };
+    down.onclick = function () { if (tr.nextElementSibling) tbody.insertBefore(tr.nextElementSibling, tr); mark(); };
+    del.onclick = function () { var n = tr.querySelector('.naziv').value || 'ovu uslugu'; if (confirm('Obrisati „' + n + '“?')) { tr.remove(); mark(); } };
+    tbody.appendChild(tr);
+    return tr;
+  }
+  function collect() {
+    return {
+      sidreniDatum: $('datum').value.trim(),
+      rows: Array.prototype.map.call(tbody.children, function (tr) {
+        return { naziv: tr.querySelector('.naziv').value, nova: tr.querySelector('.nova').value, sidrena: tr.querySelector('.sidrena').value, poseban: tr.querySelector('.poseban').value };
+      })
+    };
+  }
+  function mark() {
+    var changed = JSON.stringify(collect()) !== original;
+    $('saveMsg').className = 'msg'; $('saveMsg').textContent = changed ? 'Imate nespremljene promjene.' : '';
+  }
+  function render(data) {
+    tbody.innerHTML = '';
+    $('datum').value = data.sidreniDatum || '';
+    data.rows.forEach(function (r) { addRow(r); });
+    original = JSON.stringify(collect());
+    mark();
+  }
+  function load() {
+    return api({ action: 'load' }).then(function (j) {
+      if (j.error) throw new Error(j.error);
+      render(j);
+    });
+  }
+
+  $('loginForm').onsubmit = function (e) {
+    e.preventDefault();
+    password = $('pw').value;
+    $('loginBtn').disabled = true; $('loginMsg').textContent = '';
+    load().then(function () {
+      $('login').hidden = true; $('editor').hidden = false; $('bar').hidden = false;
+    }).catch(function (err) {
+      password = ''; $('loginMsg').textContent = err.message;
+    }).then(function () { $('loginBtn').disabled = false; });
+  };
+  $('addBtn').onclick = function () { addRow().querySelector('.naziv').focus(); mark(); };
+  $('copyBtn').onclick = function () {
+    if (!confirm('Sve sidrene cijene postaviti na iste iznose kao nove cijene?')) return;
+    Array.prototype.forEach.call(tbody.children, function (tr) { tr.querySelector('.sidrena').value = tr.querySelector('.nova').value; });
+    mark();
+  };
+  $('reloadBtn').onclick = function () { if (confirm('Poništiti sve nespremljene promjene?')) load().catch(function (e) { alert(e.message); }); };
+  document.addEventListener('input', mark);
+  document.addEventListener('change', mark);
+  $('saveBtn').onclick = function () {
+    var data = collect(); data.action = 'save';
+    $('saveBtn').disabled = true; $('saveMsg').className = 'msg'; $('saveMsg').textContent = 'Spremam…';
+    api(data).then(function (j) {
+      if (j.error) throw new Error(j.error);
+      original = JSON.stringify(collect());
+      $('saveMsg').className = 'msg ok'; $('saveMsg').textContent = '✓ Spremljeno. Cjenik na stranici bit će osvježen za oko minutu.';
+    }).catch(function (err) {
+      $('saveMsg').className = 'msg err'; $('saveMsg').textContent = err.message;
+    }).then(function () { $('saveBtn').disabled = false; });
+  };
+  window.addEventListener('beforeunload', function (e) { if (password && JSON.stringify(collect()) !== original) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+</body>
+</html>
