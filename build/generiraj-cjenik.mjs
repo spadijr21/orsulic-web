@@ -1,6 +1,6 @@
 // Generira cjenik/index.html iz cjenik_usluga_web.csv + cjenik-postavke.json.
 // Pokreće ga Vercel kod svake objave (npm run build).
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -72,3 +72,14 @@ const html = tpl
 mkdirSync(join(root, 'cjenik'), { recursive: true });
 writeFileSync(join(root, 'cjenik', 'index.html'), html);
 console.log(`cjenik/index.html generiran: ${rows.length} stavki, sidrena cijena ${datumS}`);
+
+// Vercel objavljuje sadržaj mape "public": složi u nju sve datoteke stranice.
+const out = join(root, 'public');
+const izostavi = new Set(['public', 'api', 'build', 'node_modules', '.git', '.vercel', 'package.json', 'package-lock.json', 'vercel.json', '.gitignore', '.gitattributes']);
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out);
+for (const ime of readdirSync(root)) {
+  if (izostavi.has(ime)) continue;
+  cpSync(join(root, ime), join(out, ime), { recursive: true });
+}
+console.log('Datoteke stranice kopirane u public/:', readdirSync(out).join(', '));

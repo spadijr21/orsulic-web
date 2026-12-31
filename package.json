@@ -4,8 +4,5 @@
   "type": "module",
   "scripts": {
     "build": "node build/generiraj-cjenik.mjs"
-  },
-  "engines": {
-    "node": ">=20"
   }
 }
