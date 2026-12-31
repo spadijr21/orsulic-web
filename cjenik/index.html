@@ -99,7 +99,16 @@
   footer a:hover{color:var(--blue)}
   .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
   .fab svg{width:32px;height:32px;fill:#fff}
-  @media(max-width:600px){ .name span{display:none} .nav .skew{padding:9px 14px;font-size:.85rem} th,td{padding:12px 10px} }
+  @media(max-width:600px){
+    .name span{display:none} .nav .skew{padding:9px 14px;font-size:.85rem}
+    table{min-width:0} thead{display:none}
+    tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--navy-line);padding:12px 14px;gap:6px 12px}
+    tbody tr:last-child{border-bottom:0}
+    td{border:0;padding:0}
+    td:first-child{grid-column:1/-1;font-weight:700}
+    td.num{text-align:left;font-size:1.05rem}
+    td.num::before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:#8fa3bf;font-weight:700}
+  }
   @media print{ header,.call,.fab,footer{display:none} body{background:#fff;color:#000} .tbl{background:#fff;border-color:#ccc} th,td{border-color:#ccc;color:#000} td.base{color:#444} }
 </style>
 </head>
@@ -121,37 +130,37 @@
     <div class="tbl"><table>
       <thead><tr><th>Usluga</th><th class="num">Maloprodajna cijena</th><th class="num">Bazna cijena</th></tr></thead>
       <tbody>
-        <tr><td>Radni sat – električar</td><td class="num">40,00 €</td><td class="num base">40,00 €</td></tr>
-        <tr><td>Radni sat – lakiranje</td><td class="num">40,00 €</td><td class="num base">40,00 €</td></tr>
-        <tr><td>Radni sat – limarija</td><td class="num">40,00 €</td><td class="num base">40,00 €</td></tr>
-        <tr><td>Radni sat – mehaničar (kombi vozila)</td><td class="num">62,50 €</td><td class="num base">50,00 €</td></tr>
-        <tr><td>Radni sat – mehaničar (osobna vozila)</td><td class="num">50,00 €</td><td class="num base">40,00 €</td></tr>
-        <tr><td>Radni sat – mehaničar (viša klasa)</td><td class="num">62,50 €</td><td class="num base">50,00 €</td></tr>
+        <tr><td>Radni sat – električar</td><td class="num" data-label="Maloprodajna cijena">40,00 €</td><td class="num base" data-label="Bazna cijena">40,00 €</td></tr>
+        <tr><td>Radni sat – lakiranje</td><td class="num" data-label="Maloprodajna cijena">40,00 €</td><td class="num base" data-label="Bazna cijena">40,00 €</td></tr>
+        <tr><td>Radni sat – limarija</td><td class="num" data-label="Maloprodajna cijena">40,00 €</td><td class="num base" data-label="Bazna cijena">40,00 €</td></tr>
+        <tr><td>Radni sat – mehaničar (kombi vozila)</td><td class="num" data-label="Maloprodajna cijena">62,50 €</td><td class="num base" data-label="Bazna cijena">50,00 €</td></tr>
+        <tr><td>Radni sat – mehaničar (osobna vozila)</td><td class="num" data-label="Maloprodajna cijena">50,00 €</td><td class="num base" data-label="Bazna cijena">40,00 €</td></tr>
+        <tr><td>Radni sat – mehaničar (viša klasa)</td><td class="num" data-label="Maloprodajna cijena">62,50 €</td><td class="num base" data-label="Bazna cijena">50,00 €</td></tr>
       </tbody>
     </table></div>
     <h2 class="anton">Gume i felge</h2>
     <div class="tbl"><table>
       <thead><tr><th>Usluga</th><th class="num">Maloprodajna cijena</th><th class="num">Bazna cijena</th></tr></thead>
       <tbody>
-        <tr><td>Demontaža i montaža gume na felgu</td><td class="num">3,65 €</td><td class="num base">3,65 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – alu felge 17, 18 i 19 col</td><td class="num">11,95 €</td><td class="num base">11,95 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – alu felge 19 i 20 col</td><td class="num">20,00 €</td><td class="num base">20,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – čelična felga</td><td class="num">12,50 €</td><td class="num base">12,50 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – čelične felge 13 i 14 col</td><td class="num">10,00 €</td><td class="num base">10,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – 17 col</td><td class="num">17,00 €</td><td class="num base">17,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – 18 col</td><td class="num">18,00 €</td><td class="num base">18,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – 19 col</td><td class="num">19,00 €</td><td class="num base">19,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – 20 col</td><td class="num">20,00 €</td><td class="num base">20,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – alu felga, run-flat gume</td><td class="num">15,00 €</td><td class="num base">15,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – aluminijska felga</td><td class="num">16,00 €</td><td class="num base">16,00 €</td></tr>
-        <tr><td>Demontaža, montaža i balansiranje – kombi gume</td><td class="num">15,00 €</td><td class="num base">15,00 €</td></tr>
+        <tr><td>Demontaža i montaža gume na felgu</td><td class="num" data-label="Maloprodajna cijena">3,65 €</td><td class="num base" data-label="Bazna cijena">3,65 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – alu felge 17, 18 i 19 col</td><td class="num" data-label="Maloprodajna cijena">11,95 €</td><td class="num base" data-label="Bazna cijena">11,95 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – alu felge 19 i 20 col</td><td class="num" data-label="Maloprodajna cijena">20,00 €</td><td class="num base" data-label="Bazna cijena">20,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – čelična felga</td><td class="num" data-label="Maloprodajna cijena">12,50 €</td><td class="num base" data-label="Bazna cijena">12,50 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – čelične felge 13 i 14 col</td><td class="num" data-label="Maloprodajna cijena">10,00 €</td><td class="num base" data-label="Bazna cijena">10,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – 17 col</td><td class="num" data-label="Maloprodajna cijena">17,00 €</td><td class="num base" data-label="Bazna cijena">17,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – 18 col</td><td class="num" data-label="Maloprodajna cijena">18,00 €</td><td class="num base" data-label="Bazna cijena">18,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – 19 col</td><td class="num" data-label="Maloprodajna cijena">19,00 €</td><td class="num base" data-label="Bazna cijena">19,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – 20 col</td><td class="num" data-label="Maloprodajna cijena">20,00 €</td><td class="num base" data-label="Bazna cijena">20,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – alu felga, run-flat gume</td><td class="num" data-label="Maloprodajna cijena">15,00 €</td><td class="num base" data-label="Bazna cijena">15,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – aluminijska felga</td><td class="num" data-label="Maloprodajna cijena">16,00 €</td><td class="num base" data-label="Bazna cijena">16,00 €</td></tr>
+        <tr><td>Demontaža, montaža i balansiranje – kombi gume</td><td class="num" data-label="Maloprodajna cijena">15,00 €</td><td class="num base" data-label="Bazna cijena">15,00 €</td></tr>
       </tbody>
     </table></div>
     <h2 class="anton">Ostali radovi</h2>
     <div class="tbl"><table>
       <thead><tr><th>Usluga</th><th class="num">Maloprodajna cijena</th><th class="num">Bazna cijena</th></tr></thead>
       <tbody>
-        <tr><td>Demontaža i montaža motora i popravak glave motora</td><td class="num">1.250,00 €</td><td class="num base">1.250,00 €</td></tr>
+        <tr><td>Demontaža i montaža motora i popravak glave motora</td><td class="num" data-label="Maloprodajna cijena">1.250,00 €</td><td class="num base" data-label="Bazna cijena">1.250,00 €</td></tr>
       </tbody>
     </table></div>
 
