@@ -92,6 +92,9 @@
     td.num::before{content:attr(data-label);display:block;font-size:.7rem;letter-spacing:1px;text-transform:uppercase;color:#8fa3bf;font-weight:700}
   }
   @media print{ header,.call,.fab,footer{display:none} body{background:#fff;color:#000} .tbl{background:#fff;border-color:#ccc} th,td{border-color:#ccc;color:#000} td.base{color:#444} }
+  .adm{opacity:.45;font-size:.85em;white-space:nowrap}
+  .adm:hover{opacity:1}
+  @media(max-width:1400px){ footer .wrap{padding-right:76px} }
 </style>
 </head>
 <body>
@@ -131,7 +134,7 @@
 <footer>
   <div class="wrap">
     <span>© {{GODINA}} Auto servis Oršulić · Mravince</span>
-    <span><a href="/">Početna</a> · <a href="https://www.facebook.com/asorsulic/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/auto.servis.orsulic/" target="_blank" rel="noopener">Instagram</a></span>
+    <span><a href="/">Početna</a> · <a href="https://www.facebook.com/asorsulic/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/auto.servis.orsulic/" target="_blank" rel="noopener">Instagram</a> · <a class="adm" href="/cjenik-uredi/" rel="nofollow" title="Prijava za administratora" aria-label="Prijava za administratora">🔒 Admin</a></span>
   </div>
 </footer>
 
