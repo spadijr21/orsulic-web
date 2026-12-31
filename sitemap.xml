@@ -13,4 +13,8 @@
     <image:image><image:loc>https://autoservisorsulic.hr/images/radovi/gle/7.jpg</image:loc></image:image>
     <image:image><image:loc>https://autoservisorsulic.hr/images/radovi/peugeot/poslije-1.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://autoservisorsulic.hr/cjenik/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

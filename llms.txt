@@ -22,3 +22,5 @@
 
 ## Stranice
 - [Početna stranica](https://autoservisorsulic.hr/): usluge, odrađeni radovi s fotografijama, česta pitanja i kontakt
+- [Cjenik usluga](https://autoservisorsulic.hr/cjenik/): radni sati, zamjena i balansiranje guma, ostali radovi (cijene u EUR)
+- [Cjenik kao CSV](https://autoservisorsulic.hr/cjenik_usluga_web.csv)

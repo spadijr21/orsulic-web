@@ -152,6 +152,10 @@
   .nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
   .nav .name{font-family:Anton,sans-serif;font-size:2.1rem;letter-spacing:1px;display:flex;align-items:center;gap:18px;transition:font-size .3s,gap .3s}
   .nav .name b{color:var(--yellow);font-weight:400}
+  .nav-r{display:flex;align-items:center;gap:22px}
+  .navlink{font-weight:700;text-transform:uppercase;letter-spacing:1.5px;border-bottom:2px solid var(--yellow);padding-bottom:2px;transition:.2s}
+  .navlink:hover{color:var(--yellow)}
+  .more{margin-top:34px;text-align:center}
   .nav .name img{width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 3px var(--yellow),0 10px 30px rgba(0,0,0,.5);transition:.3s}
   header.solid .nav .name{font-size:1.5rem;gap:12px}
   header.solid .nav .name img{width:40px;height:40px;box-shadow:0 0 0 2px var(--yellow)}
@@ -295,7 +299,7 @@
     section{padding:70px 0}
     .lb .prev,.lb .next{top:auto;bottom:10px;transform:none}
   }
-  @media(max-width:420px){ .nav .name span{display:none} }
+  @media(max-width:560px){ .nav .name span{display:none} .nav-r{gap:14px} .navlink{font-size:.9rem} }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .ticker div{animation:none}
@@ -354,7 +358,10 @@
 <header id="hdr">
   <div class="wrap nav">
     <a href="#" class="name"><img src="images/logo.jpg" alt="Logo Auto servis Oršulić" width="52" height="52"><span>AUTO SERVIS <b>ORŠULIĆ</b></span></a>
-    <a class="skew" href="tel:+385994300950"><span>📞 099 430 0950</span></a>
+    <div class="nav-r">
+      <a class="navlink" href="/cjenik/">Cjenik</a>
+      <a class="skew" href="tel:+385994300950"><span>📞 099 430 0950</span></a>
+    </div>
   </div>
 </header>
 
@@ -393,6 +400,7 @@
       <a class="row" href="#radovi"><span class="n">09</span><h3>Automatski mjenjač</h3><p>Zamjena ulja i filtera automatskog mjenjača – pogledajte primjere ispod.</p><span class="arr">→</span></a>
       <a class="row" href="#kontakt"><span class="n">10</span><h3>Gume</h3><p>Montaža, demontaža i balansiranje.</p><span class="arr">→</span></a>
     </div>
+    <p class="more"><a class="skew" href="/cjenik/"><span>Pogledajte cjenik →</span></a></p>
   </div>
 </section>
 
@@ -583,7 +591,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="y"></span> Auto servis Oršulić · Mravince</span>
-    <span><a href="https://www.facebook.com/asorsulic/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/auto.servis.orsulic/" target="_blank" rel="noopener">Instagram</a></span>
+    <span><a href="/cjenik/">Cjenik</a> · <a href="https://www.facebook.com/asorsulic/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/auto.servis.orsulic/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
 </footer>
 
